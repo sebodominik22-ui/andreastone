@@ -374,5 +374,39 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
   addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
 })();
 </script>
+
+<!-- legal/cookie pack -->
+<style>
+#lgc-bar{position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#16181d;color:#e8eaed;padding:14px 16px;display:none;box-shadow:0 -4px 24px rgba(0,0,0,.35);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;font-size:14px;line-height:1.5}
+#lgc-bar .lgc-in{max-width:1100px;margin:0 auto;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#lgc-bar a{color:#9db4ff}
+#lgc-bar .lgc-btns{display:flex;gap:10px;flex-shrink:0}
+#lgc-bar button{cursor:pointer;border:0;border-radius:8px;padding:9px 18px;font-size:14px;font-weight:600}
+#lgc-ok{background:#f2f3f5;color:#16181d}
+#lgc-ok:hover{background:#fff}
+#lgc-info{background:transparent;color:#c9ccd3;border:1px solid #4a4e57 !important}
+#lgc-info:hover{color:#fff;border-color:#8a8f9a !important}
+.lgc-legal{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:10px;font-size:.85rem;opacity:.85}
+.lgc-legal a{color:inherit}
+</style>
+<div id="lgc-bar" role="dialog" aria-label="Informácia o cookies"><div class="lgc-in">
+<span>Táto stránka používa len nevyhnutné cookies potrebné na jej fungovanie. Podrobnosti v <a href="/cookies.html">Zásadách cookies</a>.</span>
+<span class="lgc-btns"><button id="lgc-info" type="button">Zásady cookies</button><button id="lgc-ok" type="button">Rozumiem</button></span>
+</div></div>
+<script>
+(function(){
+function show(){var b=document.getElementById('lgc-bar');if(b)b.style.display='block'}
+function hide(){var b=document.getElementById('lgc-bar');if(b)b.style.display='none'}
+try{if(!localStorage.getItem('lgc-consent')){if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',show)}else{show()}}}catch(e){show()}
+function ok(){try{localStorage.setItem('lgc-consent','1')}catch(e){};hide()}
+document.addEventListener('click',function(e){if(e.target&&e.target.id==='lgc-ok'){ok()}if(e.target&&e.target.id==='lgc-info'){location.href='/cookies.html'}});
+var links='<div class="lgc-legal"><a href="/gdpr.html">GDPR</a><a href="/impressum.html">Impressum</a><a href="/vop.html">Obchodné podmienky</a><a href="/cookies.html">Cookies</a></div>';
+var tries=0;
+function inject(){if(document.getElementById('lgc-foot'))return true;var f=document.querySelector('footer');if(!f)return false;var d=document.createElement('div');d.id='lgc-foot';d.innerHTML=links;f.appendChild(d);return true}
+function loop(){if(inject())return;if(++tries<25)setTimeout(loop,1200)}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',loop)}else{loop()}
+})();
+</script>
+
 </body>
 </html>
